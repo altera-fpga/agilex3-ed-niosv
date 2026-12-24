@@ -29,6 +29,7 @@ The following table contains the list of the designs on Terasic Atum A3 Nano FPG
 | 1 | Nios V/g | Nios V/g Webserver Iperf Design | This design demonstrates the Iperf application using the Triple Speed Ethernet IP <br>[Design details](terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/docs/Nios_Vg_Processor_Webserver_Iperf_Design_on_Atum_A3_Nano_FPGA.md)|
 | 2 | Nios V/g | Nios V/g TinyML LiteRT | This design demonstrates the TinyML application using LiteRT for microcontrollers software with Nios® V/g processor<br>[Design details](terasic_atum_a3_nano/niosv_g/niosv_g_tinyml_liteRT/docs/Niosv_g_Processor_TinyML_Design_on_Terasic_Atum_A3_Nano_FPGA.md) |
 | 3| Nios V/g | Nios V/g Baseline Design| This design demonstrates the Baseline Design for a Nios® V/g processor with basic bare minimum peripherals required for any application execution <br>[Design details](terasic_atum_a3_nano/niosv_g/niosv_g_baseline_design/docs/Niosv_g_Processor_Baseline_Design_on_Atum_A3_Nano_FPGA.md) |
+| 5 | Nios V/g | Nios® V/g Webserver System Example Design | This design demonstrates the Webserver application on a Nios V/g processor using the Triple Speed Ethernet IP for the Atum A3 Nano FPGA. <br>[Design details](niosv_g/niosv_g_webserver/docs/Nios_Vg_Processor_Webserver_Design_on_Atum_A3_Nano_FPGA.md)|
 
 
 Refer to the documents in the following link for More information on the Nios V Processor core - https://www.altera.com/products/ip/po-3098/nios-v-processors
