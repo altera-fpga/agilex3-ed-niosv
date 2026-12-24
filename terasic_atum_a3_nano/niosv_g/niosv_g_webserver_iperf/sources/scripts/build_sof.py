@@ -88,19 +88,45 @@ for line in generate_qpf.stdout:
     logfile.write(line)
 generate_qpf.wait()
  
+# Open a project
+# quartus_sh --flow compile <project_name>
+# open_qpf = subprocess.Popen(["quartus_sh","--flow","compile",str(qpf_name)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)
+# for line in open_qpf.stdout:
+#     logfile.write(line)
+# open_qpf.wait()
  
 # Generate qsys file
 generate_qsys = subprocess.Popen(["quartus_sh","-t",str(qsys_tcl_dir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)
 for line in generate_qsys.stdout:
     logfile.write(line)
 generate_qsys.wait()
-
+ 
+# # Generate qsys file
+# generate_qsys = subprocess.Popen(["qsys-script","--script={}".format(qsys_tcl_dir),"--quartus-project={}".format(qpf_dir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)
+# for line in generate_qsys.stdout:
+#     logfile.write(line)
+# generate_qsys.wait()
  
 # Generate ip
 generate_ip = subprocess.Popen(["quartus_ipgenerate","{}".format(qpf_dir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)
 for line in generate_ip.stdout:
     logfile.write(line)
 generate_ip.wait()
+ 
+# quartus_sh --flow compile ${design_top}.qpf
+ 
+# Generate hex file
+app_creation = subprocess.Popen(["niosv-shell < scripts/niosv_app_creation.sh"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,shell= True)
+for line in app_creation.stdout:
+    logfile.write(line)
+app_creation.wait()
+ 
+ 
+# # Compile Flow
+# compile_flow = subprocess.Popen(["quartus_sh", "--flow", "compile","{}".format(qpf_dir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)
+# for line in compile_flow.stdout:
+#     logfile.write(line)
+# compile_flow.wait()
  
 # Synthesis
 quartus_sync = subprocess.Popen(["quartus_syn","{}".format(qpf_dir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,cwd=cwd_1)

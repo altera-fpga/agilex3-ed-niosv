@@ -1,11 +1,11 @@
 load_package vds
 # project_new top
 # 
-# Info: Current script was exported with Quartus Prime Pro Release 26.3.0 Build 57
+# Info: Current script was exported with Quartus Prime Pro Release 26.3.1 Build 76
 # 
 regexp {[\.0-9]+} $quartus(version) import_release
-if {$import_release != "26.3.0"} {
-	post_message -type error "Cannot import script exported from Quartus Prime Pro version \"26.3.0 Build 57\" into current release \"$import_release\".\n\tOpen, upgrade, and validate the original system in VDS to ensure design correctness."
+if {$import_release != "26.3.1"} {
+	post_message -type error "Cannot import script exported from Quartus Prime Pro version \"26.3.1 Build 76\" into current release \"$import_release\".\n\tOpen, upgrade, and validate the original system in VDS to ensure design correctness."
 	return
 }
 proc get_current_hier {} {
@@ -18,9 +18,10 @@ return $current_hier
 
 project_open top
 
-
-vds::create_system qsys_top
+vds::create_system qsys_top -force
 vds::create_cell -properties { parameters:SDRAM_MHZ {75}  } -vlnv :ip:core_sdram_axi4:1.3 core_sdram_axi4_0
+vds::create_cell -properties { parameters:EXPLICIT_CLOCK_RATE {18430000}  } -vlnv altera.com:ip:altera_clock_bridge: hdmi_clk
+vds::create_cell -vlnv altera.com:ip:altera_reset_bridge: hdmi_reset
 vds::create_cell -properties { parameters:dataCacheSize {0} parameters:enableBranchPrediction {false} parameters:instCacheSize {0} parameters:peripheralRegionABase {67698688} parameters:peripheralRegionASize {65536} parameters:resetOffset {134217728}  } -vlnv altera.com:ip:intel_niosv_g: intel_niosv_g_4
 vds::create_cell -properties { parameters:EXPLICIT_CLOCK_RATE {100000000}  } -vlnv altera.com:ip:altera_clock_bridge: proc_clk
 vds::create_cell -vlnv altera.com:ip:altera_reset_bridge: proc_rst
@@ -32,82 +33,102 @@ vds::create_cell -vlnv altera.com:ip:altera_avalon_jtag_uart: sys_jtag_uart
 vds::create_cell -properties { parameters:core_variation {MAC_ONLY} parameters:eg_addr {13} parameters:enable_gmii_loopback {true} parameters:enable_hd_logic {false} parameters:enable_mac_flow_ctrl {true} parameters:ifGMII {RGMII} parameters:ing_addr {13} parameters:mdio_clk_div {50} parameters:rx_adaptation_mode {manual} parameters:useMDIO {true} parameters:ux_txeq_main_tap {52} parameters:ux_txeq_post_tap_1 {5}  } -vlnv altera.com:ip:intel_eth_tse: sys_tse
 vds::create_cell -properties { parameters:BURST_WRAPPING_SUPPORT {1} parameters:DATA_FIFO_DEPTH {2048} parameters:ERROR_ENABLE {1} parameters:ERROR_WIDTH {6} parameters:MAX_BURST_COUNT {256} parameters:MAX_BYTE {262144} parameters:MODE {2} parameters:PACKET_ENABLE {1} parameters:PREFETCHER_ENABLE {1} parameters:TRANSFER_TYPE {Unaligned Accesses}  } -vlnv altera.com:ip:altera_msgdma: sys_tse_msgdma_rx
 vds::create_cell -properties { parameters:DATA_FIFO_DEPTH {2048} parameters:ERROR_ENABLE {1} parameters:ERROR_WIDTH {1} parameters:MAX_BYTE {262144} parameters:MODE {1} parameters:PACKET_ENABLE {1} parameters:PREFETCHER_ENABLE {1} parameters:TRANSFER_TYPE {Unaligned Accesses}  } -vlnv altera.com:ip:altera_msgdma: sys_tse_msgdma_tx
+vds::create_cell -properties { parameters:CORE_PATTERN_1 {1} parameters:CORE_PATTERN_2 {2} parameters:CORE_PATTERN_3 {3} parameters:CORE_PATTERN_4 {4} parameters:FIXED_HEIGHT {720} parameters:FIXED_WIDTH {1280} parameters:NUM_CORES {5} parameters:RUNTIME_CONTROL {1}  } -vlnv altera.com:ip:intel_vvp_tpg: vvp_tpg_0
+vds::create_cell -properties { parameters:MAX_HEIGHT {720} parameters:MAX_WIDTH {1280} parameters:NUMBER_OF_COLOR_PLANES {3}  } -vlnv altera.com:ip:intel_vvp_vfw: vvp_vfw_0
+vds::connect_interface_net -dest core_sdram_axi4_0|axi4_slave -src vvp_vfw_0|av_mm_mem_write_host
+vds::assign_base_address -connection vvp_vfw_0.av_mm_mem_write_host/core_sdram_axi4_0.axi4_slave 0x0000
 vds::connect_interface_net -dest core_sdram_axi4_0|axi4_slave -src intel_niosv_g_4|data_manager
 vds::assign_base_address -connection intel_niosv_g_4.data_manager/core_sdram_axi4_0.axi4_slave 0x08000000
 vds::connect_interface_net -dest core_sdram_axi4_0|axi4_slave -src intel_niosv_g_4|instruction_manager
 vds::assign_base_address -connection intel_niosv_g_4.instruction_manager/core_sdram_axi4_0.axi4_slave 0x08000000
-vds::connect_interface_net -dest intel_niosv_g_4|dm_agent -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/intel_niosv_g_4.dm_agent 0x04080000
-vds::connect_interface_net -dest intel_niosv_g_4|dm_agent -src intel_niosv_g_4|instruction_manager
-vds::assign_base_address -connection intel_niosv_g_4.instruction_manager/intel_niosv_g_4.dm_agent 0x04080000
-vds::connect_interface_net -dest intel_niosv_g_4|timer_sw_agent -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/intel_niosv_g_4.timer_sw_agent 0x04090040
-vds::connect_interface_net -dest sys_jtag_uart|avalon_jtag_slave -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_jtag_uart.avalon_jtag_slave 0x040900e0
-vds::connect_interface_net -dest sys_tse|control_port -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse.control_port 0x04090400
-vds::connect_interface_net -dest sys_tse_msgdma_rx|csr -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_rx.csr 0x040900c0
-vds::connect_interface_net -dest sys_tse_msgdma_tx|csr -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_tx.csr 0x040900a0
-vds::connect_interface_net -dest sys_tse_msgdma_rx|prefetcher_csr -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_rx.prefetcher_csr 0x04090080
-vds::connect_interface_net -dest sys_tse_msgdma_tx|prefetcher_csr -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_tx.prefetcher_csr 0x04090020
-vds::connect_interface_net -dest sys_cpu_ram|s1 -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_cpu_ram.s1 0x04000000
-vds::connect_interface_net -dest sys_desc_mem|s1 -src intel_niosv_g_4|data_manager
-vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_desc_mem.s1 0x04092000
-vds::connect_interface_net -dest sys_cpu_ram|s1 -src intel_niosv_g_4|instruction_manager
-vds::assign_base_address -connection intel_niosv_g_4.instruction_manager/sys_cpu_ram.s1 0x04000000
 vds::connect_interface_net -dest sys_tse_msgdma_rx|csr_irq -src intel_niosv_g_4|platform_irq_rx
 vds::set_interrupt_irq -connection intel_niosv_g_4.platform_irq_rx/sys_tse_msgdma_rx.csr_irq 1
 vds::connect_interface_net -dest sys_tse_msgdma_tx|csr_irq -src intel_niosv_g_4|platform_irq_rx
 vds::set_interrupt_irq -connection intel_niosv_g_4.platform_irq_rx/sys_tse_msgdma_tx.csr_irq 2
+vds::connect_interface_net -dest vvp_vfw_0|frame_writer_int -src intel_niosv_g_4|platform_irq_rx
+vds::set_interrupt_irq -connection intel_niosv_g_4.platform_irq_rx/vvp_vfw_0.frame_writer_int 3
 vds::connect_interface_net -dest sys_jtag_uart|irq -src intel_niosv_g_4|platform_irq_rx
 vds::set_interrupt_irq -connection intel_niosv_g_4.platform_irq_rx/sys_jtag_uart.irq 0
+vds::connect_interface_net -dest intel_niosv_g_4|dm_agent -src intel_niosv_g_4|instruction_manager
+vds::assign_base_address -connection intel_niosv_g_4.instruction_manager/intel_niosv_g_4.dm_agent 0x04080000
+vds::connect_interface_net -dest sys_cpu_ram|s1 -src intel_niosv_g_4|instruction_manager
+vds::assign_base_address -connection intel_niosv_g_4.instruction_manager/sys_cpu_ram.s1 0x04000000
+vds::connect_interface_net -dest vvp_vfw_0|av_mm_control_agent -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/vvp_vfw_0.av_mm_control_agent 0x04090600
+vds::connect_interface_net -dest vvp_tpg_0|av_mm_control_agent -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/vvp_tpg_0.av_mm_control_agent 0x0000
+vds::connect_interface_net -dest sys_jtag_uart|avalon_jtag_slave -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_jtag_uart.avalon_jtag_slave 0x040908c0
+vds::connect_interface_net -dest sys_tse|control_port -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse.control_port 0x04090000
+vds::connect_interface_net -dest sys_tse_msgdma_rx|csr -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_rx.csr 0x040908a0
+vds::connect_interface_net -dest sys_tse_msgdma_tx|csr -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_tx.csr 0x04090880
+vds::connect_interface_net -dest intel_niosv_g_4|dm_agent -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/intel_niosv_g_4.dm_agent 0x04080000
+vds::connect_interface_net -dest sys_tse_msgdma_rx|prefetcher_csr -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_rx.prefetcher_csr 0x04090860
+vds::connect_interface_net -dest sys_tse_msgdma_tx|prefetcher_csr -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_tse_msgdma_tx.prefetcher_csr 0x04090840
+vds::connect_interface_net -dest sys_cpu_ram|s1 -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_cpu_ram.s1 0x04000000
+vds::connect_interface_net -dest sys_desc_mem|s1 -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/sys_desc_mem.s1 0x04090400
+vds::connect_interface_net -dest intel_niosv_g_4|timer_sw_agent -src intel_niosv_g_4|data_manager
+vds::assign_base_address -connection intel_niosv_g_4.data_manager/intel_niosv_g_4.timer_sw_agent 0x04090800
 vds::connect_interface_net -dest sys_cpu_ram|s1 -src sys_tse_msgdma_tx|mm_read
 vds::assign_base_address -connection sys_tse_msgdma_tx.mm_read/sys_cpu_ram.s1 0x04000000
 vds::connect_interface_net -dest sys_cpu_ram|s1 -src sys_tse_msgdma_rx|mm_write
 vds::assign_base_address -connection sys_tse_msgdma_rx.mm_write/sys_cpu_ram.s1 0x04000000
 vds::connect_interface_net -dest sys_desc_mem|s1 -src sys_tse_msgdma_rx|descriptor_read_master
-vds::assign_base_address -connection sys_tse_msgdma_rx.descriptor_read_master/sys_desc_mem.s1 0x04092000
+vds::assign_base_address -connection sys_tse_msgdma_rx.descriptor_read_master/sys_desc_mem.s1 0x04090400
 vds::connect_interface_net -dest sys_desc_mem|s1 -src sys_tse_msgdma_tx|descriptor_read_master
-vds::assign_base_address -connection sys_tse_msgdma_tx.descriptor_read_master/sys_desc_mem.s1 0x04092000
+vds::assign_base_address -connection sys_tse_msgdma_tx.descriptor_read_master/sys_desc_mem.s1 0x04090400
 vds::connect_interface_net -dest sys_desc_mem|s1 -src sys_tse_msgdma_rx|descriptor_write_master
-vds::assign_base_address -connection sys_tse_msgdma_rx.descriptor_write_master/sys_desc_mem.s1 0x04092000
+vds::assign_base_address -connection sys_tse_msgdma_rx.descriptor_write_master/sys_desc_mem.s1 0x04090400
 vds::connect_interface_net -dest sys_desc_mem|s1 -src sys_tse_msgdma_tx|descriptor_write_master
-vds::assign_base_address -connection sys_tse_msgdma_tx.descriptor_write_master/sys_desc_mem.s1 0x04092000
-vds::connect_interface_net -dest sys_tse|transmit -src sys_tse_msgdma_tx|st_source
+vds::assign_base_address -connection sys_tse_msgdma_tx.descriptor_write_master/sys_desc_mem.s1 0x04090400
 vds::connect_interface_net -dest sys_tse_msgdma_rx|st_sink -src sys_tse|receive
-vds::export_interface_pin sys_tse|mac_status_connection sys_tse_mac_status_connection
-vds::export_interface_pin sys_tse|mac_rgmii_connection sys_tse_mac_rgmii_connection
-vds::export_interface_pin sys_tse|mac_mdio_connection sys_tse_mac_mdio_connection
-vds::export_interface_pin sys_tse|mac_misc_connection triple_speed_ethernet_0_mac_misc_connection
+vds::connect_interface_net -dest sys_tse|transmit -src sys_tse_msgdma_tx|st_source
+vds::connect_interface_net -dest vvp_vfw_0|axi4s_vid_in -src vvp_tpg_0|axi4s_vid_out
 vds::export_interface_pin core_sdram_axi4_0|sdram core_sdram_axi4_0_sdram
+vds::export_interface_pin sys_tse|mac_mdio_connection sys_tse_mac_mdio_connection
+vds::export_interface_pin sys_tse|mac_rgmii_connection sys_tse_mac_rgmii_connection
+vds::export_interface_pin sys_tse|mac_status_connection sys_tse_mac_status_connection
+vds::export_interface_pin sys_tse|mac_misc_connection triple_speed_ethernet_0_mac_misc_connection
+vds::export_pin hdmi_clk|in_clk hdmi_clk
+vds::connect_net -src hdmi_clk|out_clk -dest hdmi_reset|clk
+vds::connect_net -src hdmi_clk|out_clk -dest vvp_tpg_0|main_clock
+vds::connect_net -src hdmi_clk|out_clk -dest vvp_vfw_0|main_clock
+vds::export_pin hdmi_reset|in_reset hdmi_reset
+vds::connect_net -src hdmi_reset|out_reset -dest vvp_tpg_0|main_reset
+vds::connect_net -src hdmi_reset|out_reset -dest vvp_vfw_0|main_reset
 vds::export_pin proc_clk|in_clk proc_clk
 vds::connect_net -src proc_clk|out_clk -dest intel_niosv_g_4|clk
 vds::connect_net -src proc_clk|out_clk -dest proc_rst|clk
 vds::connect_net -src proc_clk|out_clk -dest sys_jtag_uart|clk
+vds::connect_net -src proc_clk|out_clk -dest sys_tse|clk
 vds::connect_net -src proc_clk|out_clk -dest sys_cpu_ram|clk1
 vds::connect_net -src proc_clk|out_clk -dest sys_desc_mem|clk1
 vds::connect_net -src proc_clk|out_clk -dest sys_tse_msgdma_rx|clock
 vds::connect_net -src proc_clk|out_clk -dest sys_tse_msgdma_tx|clock
-vds::connect_net -src proc_clk|out_clk -dest sys_tse|clk
 vds::connect_net -src proc_clk|out_clk -dest sys_tse|ff_rx_clk
 vds::connect_net -src proc_clk|out_clk -dest sys_tse|ff_tx_clk
 vds::export_pin proc_rst|in_reset proc_rst
 vds::connect_net -src proc_rst|out_reset -dest intel_niosv_g_4|reset
 vds::connect_net -src proc_rst|out_reset -dest sys_jtag_uart|reset
+vds::connect_net -src proc_rst|out_reset -dest sys_tse|reset
 vds::connect_net -src proc_rst|out_reset -dest sys_cpu_ram|reset1
 vds::connect_net -src proc_rst|out_reset -dest sys_desc_mem|reset1
-vds::connect_net -src proc_rst|out_reset -dest sys_tse|reset
 vds::connect_net -src proc_rst|out_reset -dest sys_tse_msgdma_rx|reset_n
 vds::connect_net -src proc_rst|out_reset -dest sys_tse_msgdma_tx|reset_n
 vds::export_pin sdram_clock|in_clk sdram_clk
 vds::connect_net -src sdram_clock|out_clk -dest sdram_reset|clk
 vds::connect_net -src sdram_clock|out_clk -dest core_sdram_axi4_0|clock_sample_sink
 vds::connect_net -src sdram_clock|out_clk -dest core_sdram_axi4_0|clock_sink
+vds::connect_net -src sdram_clock|out_clk -dest vvp_vfw_0|mem_clock
+vds::connect_net -src sdram_reset|out_reset -dest vvp_vfw_0|mem_reset
 vds::connect_net -src sdram_reset|out_reset -dest core_sdram_axi4_0|reset_sink
 vds::export_pin sdram_reset|in_reset sdram_rst
 vds::export_pin sys_tse|rx_clk sys_tse_pcs_mac_rx_clock_connection

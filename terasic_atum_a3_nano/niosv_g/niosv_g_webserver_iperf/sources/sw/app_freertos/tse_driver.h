@@ -34,7 +34,7 @@
 
 #define BIT(x)  (1 << (x))
 #define GET_BIT_VALUE(v, bit)           (((v) >> (bit)) & 0x1)
-#define TSE_MAC_REGISTERS ((volatile struct altera_tse_mac *)TSE_MAC_BASE_ADDRESS)
+#define TSE_MAC_REGISTERS ((struct altera_tse_mac *)TSE_MAC_BASE_ADDRESS)
 #define CALCULATE_PHY_REGISTER_ADDRESS(base, reg_offset) ((base) + 4 * (0x80 + (reg_offset)))
 
 #define TSE_MAC_BASE_ADDRESS SYS_TSE_BASE

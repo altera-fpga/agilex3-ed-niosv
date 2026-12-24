@@ -59,9 +59,6 @@
 #include "tse_driver.h"
 #include <inttypes.h>
 
-#define PING_TASK_PORTING_STATUS                	0
-#define IPERF_TASK_PORTING_STATUS			1
-
 #define IPERF_PORT             5001
 #define IPERF_STACK_SIZE       (configMINIMAL_STACK_SIZE * 4)
 #define IPERF_TASK_PRIORITY    (tskIDLE_PRIORITY + 2)
@@ -71,15 +68,18 @@
 #define PING_TASK_STACKSIZE 2048
 #define PING_TASK_PRIORITY  (configMAX_PRIORITIES - 1)
 
-#if PING_TASK_PORTING_STATUS
+#define PING_APPLICATION_EN 0
+#define IPERF_APPLICATION_EN 1
+
+#if PING_APPLICATION_EN
 static TaskHandle_t xPingTaskHandle = NULL;
 #endif
 
-#if IPERF_TASK_PORTING_STATUS
+#if IPERF_APPLICATION_EN
 static TaskHandle_t xIperfTaskHandle = NULL;
 #endif
 
-#if IPERF_TASK_PORTING_STATUS
+#if IPERF_APPLICATION_EN
 static void vIperfServerTask(void *pvParameters)
 {
     Socket_t xListenSocket, xClientSocket;
@@ -273,7 +273,7 @@ void generate_random_mac(uint8_t * mac_address)
         mac_address[i] = (uint8_t)rand();
     }
 }
-#if PING_TASK_PORTING_STATUS
+#if PING_APPLICATION_EN
 void vPingTestTask(void *pvParameters)
 {
     uint32_t ucIPAddress;
@@ -283,9 +283,9 @@ void vPingTestTask(void *pvParameters)
     if(!FreeRTOS_inet_pton(FREERTOS_AF_INET, "192.168.1.50", &ucIPAddress))
         printf("IP address conversion failure\n");
     #else
-    const uint8_t ucIPAddressToPing[4] = { 10, 0, 1, 2 };
+    const uint8_t ucIPAddressToPing[4] = { 10, 0, 0, 2 };
 
-    if(!FreeRTOS_inet_pton(FREERTOS_AF_INET, "10.0.1.2", &ucIPAddress))
+    if(!FreeRTOS_inet_pton(FREERTOS_AF_INET, "10.0.0.2", &ucIPAddress))
         printf("IP address conversion failure\n");
     #endif
     const TickType_t xDelayBetweenPings = pdMS_TO_TICKS(100);
@@ -359,7 +359,7 @@ void vApplicationPingReplyHook(ePingReplyStatus_t eStatus, uint16_t usIdentifier
         default:
             printf("[Ping] Unknown ping reply status: Identifier %u\n", usIdentifier);
             break;
-    }
+    }/*  */
 }
 
 void vApplicationIPNetworkEventHook( eIPCallbackEvent_t eNetworkEvent )
@@ -393,13 +393,16 @@ void vApplicationIPNetworkEventHook( eIPCallbackEvent_t eNetworkEvent )
         FreeRTOS_inet_ntoa( ulDNSServerAddress, cBuffer );  
         printf( "DNS server IP Address: %s\n", cBuffer ); 
     }
-#if PING_TASK_PORTING_STATUS
+
+    #if PING_APPLICATION_EN
     xTaskNotifyGive(xPingTaskHandle);
-#endif 
-#if IPERF_TASK_PORTING_STATUS
+    #endif 
+
+    #if IPERF_APPLICATION_EN 
     xTaskNotifyGive(xIperfTaskHandle);
-#endif
-    //xnotifyOpenSouceIperf();
+    #endif
+    
+    
 }
 
 BaseType_t vInitialiseNetworkInterface()
@@ -431,20 +434,19 @@ int main(void)
 {
 	printf("Hello FreeRTOS from main...\n");
 
-#if 1
+
     if(!vInitialiseNetworkInterface()) {
         printf("Network initialization failure. System Halted\n");
         while(1);
     }
-#endif
 
-#if PING_TASK_PORTING_STATUS
+#if PING_APPLICATION_EN
     if (pdFAIL == xTaskCreate( vPingTestTask, "vPingTestTask", PING_TASK_STACKSIZE, NULL, PING_TASK_PRIORITY, &xPingTaskHandle)){
 		printf("Ping Task creation fail!!!!\n");
 	}
 #endif
 
-#if IPERF_TASK_PORTING_STATUS
+#if IPERF_APPLICATION_EN
     if (pdFAIL == xTaskCreate( vIperfServerTask, "iperfSvr", IPERF_STACK_SIZE, NULL, IPERF_TASK_PRIORITY, &xIperfTaskHandle)){
 		printf("Iperf Task creation fail!!!!\n");
 	}

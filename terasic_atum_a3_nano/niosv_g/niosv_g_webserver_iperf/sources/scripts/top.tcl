@@ -15,7 +15,7 @@
 
 # Quartus Prime: Generate Tcl File for Project
 # File: top.tcl
-# Generated on: Tue Aug  4 11:18:33 2026
+# Generated on: Wed Dec 23 21:30:43 2026
 
 # Load Quartus Prime Tcl Project package
 package require ::quartus::project
@@ -44,7 +44,7 @@ if {$make_assignments} {
 	set_global_assignment -name TOP_LEVEL_ENTITY top
 	set_global_assignment -name ORIGINAL_QUARTUS_VERSION 26.1.0
 	set_global_assignment -name PROJECT_CREATION_TIME_DATE "02:50:42  MARCH 06, 2026"
-	set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
+	set_global_assignment -name LAST_QUARTUS_VERSION "26.3.1 Pro Edition"
 	set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 	set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 	set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
@@ -67,7 +67,7 @@ if {$make_assignments} {
 	set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
 	set_global_assignment -name POWER_THERMAL_SOLVER_MODE FIND_MAX_TJ
 	set_global_assignment -name BOARD default
-	set_global_assignment -name IP_SEARCH_PATHS "**/*; ip/**/*"
+	set_global_assignment -name IP_SEARCH_PATHS /nfs/site/disks/swuser_work_sgosavi/Example_Designs/26.1/vds/terasic_niosv_tse_ping_vds/custom_logic/core_sdram_axi/**/*
 	set_global_assignment -name VERILOG_FILE top.v
 	set_global_assignment -name IP_FILE sys_pll.ip
 	set_global_assignment -name VERILOG_FILE sdram_axi.v
@@ -75,8 +75,6 @@ if {$make_assignments} {
 	set_global_assignment -name VERILOG_FILE sdram_axi_core.v
 	set_global_assignment -name IP_FILE reset_release.ip
 	set_global_assignment -name IP_FILE issp.ip
-	set_global_assignment -name SDC_FILE jtag.sdc
-	set_global_assignment -name SDC_FILE top.sdc
 	set_global_assignment -name VDS_FILE src/vds/qsys_top/qsys_top.vds -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_core_sdram_axi4_0.ip -tag "vds::qsys_top"
 	set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/qsys_top_intel_niosv_g_4.ip -tag "vds::qsys_top"

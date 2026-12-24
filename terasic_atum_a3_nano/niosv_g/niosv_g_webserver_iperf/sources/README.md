@@ -19,7 +19,7 @@ Observe the iperf server logs on the JTAG terminal of the board.
 This design is created on the Quartus Visual Designer Studio. Fore more Information please visit here [Visual Designer Studio](https://www.altera.com/products/development-tools/visual-designer-studio).
  
  
-![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/web_server_block_diagram.png)
+![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3.1/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/web_server_block_diagram.png)
  
  
 ## Link Partner settings
@@ -53,11 +53,11 @@ iperf -M 1460 -c 10.0.1.1 -t 10 -p 5001 -w 64M -b 2500M -i 1
  
 With Release-Flag
 
-![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/release_expected_output.png)
+![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3.1/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/release_expected_output.png)
 
 With Debug-Flag
 
-![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/debug_expected_output.png)
+![image](https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3.1/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/img/debug_expected_output.png)
 
 Note : Any modification to the Design, Software stack or Infra will lead to a difference in the expected throughput.
  
@@ -67,18 +67,18 @@ Note : Any modification to the Design, Software stack or Infra will lead to a di
 - **Source**: Github
 - **Design Support**: CTH
 - **Family**: Agilex 3
-- **Quartus Version**: 26.3
+- **Quartus Version**: 26.3.1
 - **Development Kit**: default
 - **Device Part**: A3CZ135BB18AE7S
 - **Design Package**: atum_a3_nano_niosv_g_webserver_iperf.zip
 - **Category**: Networking
-- **URL**: https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf
-- **download URL**: https://github.com/altera-fpga/agilex3-ed-niosv/releases/download/26.3/atum_a3_nano_niosv_g_webserver_iperf.zip
+- **URL**: https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3.1/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf
+- **download URL**: https://github.com/altera-fpga/agilex3-ed-niosv/releases/download/26.3.1/atum_a3_nano_niosv_g_webserver_iperf.zip
  
 ## Documentation
  
 - **Title**: Design Document 
-**URL**: https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/docs/Nios_Vg_Processor_Webserver_Iperf_Design_on_Atum_A3_Nano_FPGA.md
+**URL**: https://github.com/altera-fpga/agilex3-ed-niosv/blob/rel/26.3.1/terasic_atum_a3_nano/niosv_g/niosv_g_webserver_iperf/docs/Nios_Vg_Processor_Webserver_Iperf_Design_on_Atum_A3_Nano_FPGA.md
  
  
 # Getting Started
@@ -165,7 +165,7 @@ make -C sw/app_freertos/build
 ``` 
 Note: The software can be compiled using the Ashling Visual Studio Code Extension for Altera FPGAs
  
-For information on the build process, please refer to the following document- [Ashling VSCode Extension](https://www.intel.com/content/www/us/en/docs/programmable/730783/current/ashling-visual-studio-code-extension.html)
+For information on the build process, please refer to the following document- [Ashling VSCode Extension](https://docs.altera.com/r/docs/730783/25.3.1/ashling-riscfree-integrated-development-environment-ide-for-altera-fpgas-user-guide/using-ashling-visual-studio-code-extension-with-nios-v-processor-system)
  
 d. Hardware Validation
 - Follow the steps mentioned below to program the sof and then download the elf file on the board
