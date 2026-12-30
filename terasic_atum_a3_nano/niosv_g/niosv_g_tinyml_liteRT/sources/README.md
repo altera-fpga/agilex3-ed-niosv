@@ -83,7 +83,7 @@ c. Creating the bsp, build software sources and download elf
 
 - Clean the app build project before regenerating elf
 ```
-niosv-bsp -c --quartus-project=hw/golden_top.qpf -s=hw/nios_system.qsys --type=hal --no-default --script=sw/bsp_script.tcl sw/tflite_bsp/settings.bsp
+niosv-bsp --create --no-default --system=hw/src/vds/nios_system/nios_system.vds --quartus-project=hw/golden_top.qpf --type=hal --script=sw/bsp_script.tcl sw/tflite_bsp/settings.bsp
 niosv-app --bsp-dir=sw/tflite_bsp --app-dir=sw/tflite_app --srcs-recursive=sw/tflite_app/image_classification,sw/tflite_app/signal,sw/tflite_app/tensorflow --incs=sw/tflite_app,sw/tflite_app/image_classification/model,sw/tflite_app/image_classification/image,sw/tflite_app/tensorflow,sw/tflite_app/third_party/flatbuffers/include,sw/tflite_app/third_party/gemmlowp,sw/tflite_app/third_party/kissfft,sw/tflite_app/third_party/ruy
 cmake -S ./sw/tflite_app -B sw/tflite_app/build/Release -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 make -C sw/tflite_app/build/Release
